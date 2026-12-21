@@ -14,6 +14,6 @@
 - PHP sessions provide CSRF protection and feedback messages.
 - Private database credentials are excluded from version control using .gitignore.
 - Search, filtering, sorting and statistical calculations are performed through PHP and SQL.
-- Original enhancements include CSV export, overdue indicators, completion rates and direct status updates.
+- Original enhancements include CSV export, overdue indicators, completion rates, direct status updates, upcoming deadline reminders and printable task summaries.
 - The interface uses responsive CSS Grid, Flexbox and Chart.js visualizations.
 - The application was tested locally and deployed at https://parvinsalahov.alwaysdata.net/.

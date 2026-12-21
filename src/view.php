@@ -10,7 +10,7 @@ function renderHeader(string $title): void
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title><?= e($title) ?> | Task Manager</title>
-        <link rel="stylesheet" href="assets/css/style.css?v=2">
+        <link rel="stylesheet" href="assets/css/style.css?v=3">
     </head>
     <body>
     <header class="site-header">

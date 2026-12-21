@@ -27,6 +27,8 @@ https://parvinsalahov.alwaysdata.net/
 - Export task data to CSV.
 - Responsive user interface.
 - Server-side input validation and error handling.
+- Upcoming deadline reminders for tasks due within the next seven days.
+- Printable task summaries with browser printing and PDF saving support.
 
 ## Technologies Used
 

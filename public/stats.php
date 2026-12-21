@@ -9,6 +9,7 @@ $stats = $repository->statistics($filters);
 $categories = $repository->categories();
 $priorities = $repository->priorities();
 $statuses = $repository->statuses();
+$printUrl = 'print.php?' . http_build_query($filters);
 $chartData = [
     'status' => $stats['byStatus'],
     'priority' => $stats['byPriority'],
@@ -25,7 +26,10 @@ renderHeader('Statistics');
 </section>
 
 <section class="panel">
-    <h2>Filter report</h2>
+    <div class="section-heading">
+        <h2>Filter report</h2>
+        <a class="button button-secondary" href="<?= e($printUrl) ?>">Printable summary</a>
+    </div>
     <form method="get" class="filter-form">
         <label>Search <input type="search" name="q" value="<?= e($filters['q']) ?>"></label>
         <label>Created from <input type="date" name="startDate" value="<?= e($filters['startDate']) ?>"></label>

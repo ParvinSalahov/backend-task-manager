@@ -38,6 +38,19 @@ $categories = $repository->categories();
 $priorities = $repository->priorities();
 $statuses = $repository->statuses();
 
+$today = date('Y-m-d');
+$weekEnd = (new DateTimeImmutable($today))->modify('+7 days')->format('Y-m-d');
+$upcomingTasks = array_values(array_filter($tasks, static function (array $task) use ($today, $weekEnd): bool {
+    return !in_array($task['status'], ['Completed', 'Cancelled'], true)
+        && !empty($task['dueDate'])
+        && $task['dueDate'] >= $today
+        && $task['dueDate'] <= $weekEnd;
+}));
+usort($upcomingTasks, static function (array $a, array $b): int {
+    return strcmp($a['dueDate'], $b['dueDate']) ?: ($a['idTask'] <=> $b['idTask']);
+});
+$printUrl = 'print.php?' . http_build_query($filters);
+
 renderHeader('Your tasks');
 ?>
 <section class="summary-grid" aria-label="Task summary">
@@ -64,6 +77,24 @@ $statusCounts = array_column(
             </strong>
         </article>
     <?php endforeach; ?>
+</section>
+
+<section class="panel upcoming-panel" aria-label="Upcoming task reminders">
+    <h2>Upcoming tasks (next 7 days): <?= count($upcomingTasks) ?></h2>
+    <?php if ($upcomingTasks === []): ?>
+        <p>No open tasks are due within the next 7 days for the selected filters.</p>
+    <?php else: ?>
+        <ul class="upcoming-list">
+            <?php foreach ($upcomingTasks as $upcoming): ?>
+                <li>
+                    <a href="edit.php?id=<?= (int) $upcoming['idTask'] ?>"><?= e($upcoming['taskLable']) ?></a>
+                    <span class="<?= $upcoming['dueDate'] === $today ? 'due-today' : '' ?>">
+                        <?= $upcoming['dueDate'] === $today ? 'Due today' : e($upcoming['dueDate']) ?>
+                    </span>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
 </section>
 
 <section class="panel">
@@ -127,7 +158,10 @@ $statusCounts = array_column(
 <section class="panel">
     <div class="section-heading">
         <h2>Task list</h2>
-        <a class="button" href="create.php">Add task</a>
+        <div class="form-actions">
+            <a class="button button-secondary" href="<?= e($printUrl) ?>">Printable summary</a>
+            <a class="button" href="create.php">Add task</a>
+        </div>
     </div>
     <?php if ($tasks === []): ?>
         <p>No tasks match these filters. <a href="create.php">Create a task</a>.</p>

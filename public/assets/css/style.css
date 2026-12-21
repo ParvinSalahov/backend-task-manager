@@ -430,3 +430,48 @@ legend { padding: 0 0.25rem; font-size: 0.9rem; font-weight: 600; }
     .filter-form { grid-template-columns: 1fr; }
     .summary-grid[aria-label="Tasks by status"] .summary-card span { font-size: 0.75rem; }
 }
+
+/* Upcoming task reminders and print layout */
+.upcoming-panel { border-left: 3px solid var(--brand); }
+.upcoming-list { list-style: none; padding: 0; margin: 0; }
+.upcoming-list li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .5rem 1rem;
+    padding: .55rem 0;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+}
+.upcoming-list li:last-child { border-bottom: 0; }
+.upcoming-list span { color: var(--muted); }
+.upcoming-list .due-today { color: var(--danger); font-weight: bold; }
+.print-controls { margin-bottom: 1rem; }
+.print-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: .6rem;
+    margin: 0 0 1.5rem;
+}
+.print-overview div { border: 1px solid var(--line); padding: .6rem; }
+.print-overview dt { font-size: .85rem; color: var(--muted); }
+.print-overview dd { margin: .2rem 0 0; font-weight: bold; }
+
+@media print {
+    @page { size: A4 landscape; margin: 12mm; }
+    body { background: white; color: black; font-size: 10pt; }
+    .site-header, .site-footer, .print-controls, .notice { display: none !important; }
+    .container { width: 100%; margin: 0; }
+    .print-report { padding: 0; margin: 0; border: 0; box-shadow: none; }
+    .print-report .table-wrap { overflow: visible; }
+    .print-report table { display: table; width: 100%; font-size: 9pt; }
+    .print-report thead { display: table-header-group; position: static; width: auto; height: auto; clip: auto; overflow: visible; }
+    .print-report tbody { display: table-row-group; }
+    .print-report tr { display: table-row; break-inside: avoid; }
+    .print-report th, .print-report td { display: table-cell; width: auto; min-width: 0; padding: 4pt; border-bottom: 1px solid #aaa; vertical-align: top; }
+    .print-report td::before { content: none; }
+    .print-report td small { max-width: none; }
+    .print-overview { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .print-overview div { break-inside: avoid; }
+}
