@@ -183,7 +183,7 @@ $statusCounts = array_column(
                         </td>
                         <td data-label="Due"><?= e($task['dueDate'] ?: 'Not set') ?></td>
                         <td data-label="Category"><?= e($task['category']) ?></td>
-                        <td data-label="Priority"><?= e($task['priority']) ?></td>
+                        <td data-label="Priority"><span class="priority-pill" data-priority="<?= e(strtolower($task['priority'])) ?>"><?= e($task['priority']) ?></span></td>
                         <td data-label="Estimate"><?= (int) $task['estimatedMinutes'] ?> min</td>
                         <td data-label="Tags"><?= e($task['tagNames'] ?: '—') ?></td>
                         <td data-label="Status">

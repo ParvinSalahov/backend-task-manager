@@ -10,20 +10,22 @@ function renderHeader(string $title): void
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title><?= e($title) ?> | Task Manager</title>
-        <link rel="stylesheet" href="assets/css/style.css?v=3">
+        <link rel="stylesheet" href="assets/css/style.css?v=4">
     </head>
     <body>
     <header class="site-header">
-        <a class="brand" href="index.php">Task Manager</a>
+        <a class="brand" href="index.php"><span class="brand-mark" aria-hidden="true">✓</span><span>Task Manager<small>PERSONAL WORKSPACE</small></span></a>
         <nav aria-label="Main navigation">
-            <a href="index.php">Tasks</a>
-            <a href="create.php">Add task</a>
-            <a href="stats.php">Statistics</a>
-            <a href="export_csv.php">Export CSV</a>
+            <span class="nav-label">WORKSPACE</span>
+            <?php $page = basename($_SERVER['SCRIPT_NAME'] ?? ''); ?>
+            <?php foreach (['index.php' => ['▤', 'Tasks'], 'create.php' => ['＋', 'Add task'], 'stats.php' => ['▥', 'Statistics'], 'export_csv.php' => ['↓', 'Export CSV']] as $href => $item): ?>
+                <a href="<?= e($href) ?>" <?= $page === $href ? 'aria-current="page"' : '' ?>><span class="nav-icon" aria-hidden="true"><?= e($item[0]) ?></span><?= e($item[1]) ?></a>
+            <?php endforeach; ?>
         </nav>
+        <div class="sidebar-note"><span class="workspace-dot"></span> Personal productivity<br><small>Organize · Focus · Complete</small></div>
     </header>
     <main class="container">
-        <h1><?= e($title) ?></h1>
+        <div class="page-heading"><div><span class="eyebrow">YOUR WORKSPACE</span><h1><?= e($title) ?></h1><p>Plan your work and keep track of what matters.</p></div><a class="button heading-action" href="create.php">＋ New task</a></div>
         <?php renderFlashes(); ?>
     <?php
 }

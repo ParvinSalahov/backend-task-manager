@@ -10,7 +10,7 @@
         return;
     }
 
-    const palette = ['#3157d5', '#16a085', '#f39c12', '#e45757', '#8e62c7', '#3b9ab2'];
+    const palette = ['#087f60', '#75bba0', '#e4b45d', '#d66b70', '#527d9c', '#a3b8ad'];
     const createChart = (elementId, chartType, rows) => {
         const canvas = document.getElementById(elementId);
         if (!canvas) {
